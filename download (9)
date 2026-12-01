@@ -1,0 +1,13 @@
+target/
+data/
+datos/
+tunel/
+config.env
+.git/
+.vscode/
+.idea/
+*.log
+*.tar.gz
+docs/
+app-movil/
+apk/

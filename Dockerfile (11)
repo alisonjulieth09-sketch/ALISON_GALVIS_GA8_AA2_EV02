@@ -1,0 +1,25 @@
+# Tienda de Ropa AYB · GA8-220501096-AA2-EV02 · servidor (API REST + web)
+# La app móvil se compila aparte: app-movil/Dockerfile (./tienda.sh apk)
+# ---------- Etapa 1: compilar el proyecto con Maven ----------
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /build
+
+# Primero solo el pom.xml para aprovechar la caché de dependencias
+COPY pom.xml .
+RUN mvn -B dependency:go-offline
+
+# Luego el código fuente y la compilación
+COPY src ./src
+RUN mvn -B package -DskipTests
+
+# ---------- Etapa 2: imagen liviana para ejecutar ----------
+FROM eclipse-temurin:17-jre
+ENV TZ=America/Bogota LANG=C.UTF-8
+WORKDIR /app
+COPY --from=build /build/target/*.jar app.jar
+
+# La base de datos H2 se guarda en /app/data (carpeta ./datos del proyecto)
+RUN mkdir -p /app/data
+VOLUME ["/app/data"]
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]

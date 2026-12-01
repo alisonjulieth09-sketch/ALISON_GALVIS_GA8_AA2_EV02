@@ -1,0 +1,35 @@
+# Tienda de Ropa AYB · GA8-220501096-AA2-EV02 (web + app móvil) · se maneja con ./tienda.sh
+name: tienda-ayb
+
+services:
+  web:
+    build: .
+    image: localhost/tienda-ayb:ga8-ev02
+    container_name: tienda-ayb
+    hostname: tienda-ayb
+    restart: ${REINICIO:-unless-stopped}
+    ports:
+      - "${INTERFAZ:-0.0.0.0}:${PUERTO:-8080}:8080"
+    environment:
+      TZ: America/Bogota
+      # Clave para enviar mensajes a la mascota (./tienda.sh decir "...")
+      CLAVE_ADMIN: ${CLAVE_ADMIN:-}
+      # Consola H2 (solo para revisar la base de datos). Apagada por defecto y siempre apagada al publicar.
+      SPRING_H2_CONSOLE_ENABLED: ${CONSOLA_H2:-false}
+      SPRING_H2_CONSOLE_SETTINGS_WEB_ALLOW_OTHERS: ${CONSOLA_H2:-false}
+      # APK de la app móvil (lo compila ./tienda.sh apk) para descargarlo en /app
+      APK_RUTA: /app/apk/TiendaAYB.apk
+    volumes:
+      # Usuarios y productos quedan en ./datos (se conservan aunque se apague o se reconstruya)
+      - ./datos:/app/data:Z
+      # App Android compilada (solo lectura)
+      - ./apk:/app/apk:ro,Z
+    networks: [propia]
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+
+networks:
+  propia:
+    name: tienda-ayb-red

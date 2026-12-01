@@ -1,0 +1,52 @@
+// Módulo de la aplicación Android · Tienda de Ropa AYB
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'co.ayb.movil'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'co.ayb.movil'
+        minSdk 21          // Android 5.0
+        targetSdk 34       // Android 14
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // La misma firma que usa ./construir_apk.sh (así el APK se puede actualizar sin desinstalar).
+    signingConfigs {
+        tienda {
+            storeFile file('../firma/tienda-ayb.jks')
+            storePassword 'tiendaayb'
+            keyAlias 'tienda-ayb'
+            keyPassword 'tiendaayb'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.tienda
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.tienda
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    // La interfaz usa solo componentes del SDK de Android (sin librerías externas).
+    // Pruebas unitarias:
+    testImplementation 'junit:junit:4.13.2'
+}

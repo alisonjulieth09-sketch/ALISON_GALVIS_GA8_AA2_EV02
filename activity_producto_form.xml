@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HU03 - Registrar producto / HU05 - Editar producto -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout style="@style/Tarjeta">
+
+            <TextView android:id="@+id/alerta" style="@style/Alerta" android:layout_marginTop="0dp" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/nombre" />
+            <EditText
+                android:id="@+id/campo_nombre"
+                style="@style/Campo"
+                android:hint="Ej: Camiseta básica"
+                android:inputType="textCapSentences"
+                android:maxLength="120" />
+            <TextView android:id="@+id/error_nombre" style="@style/ErrorCampo" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/categoria" />
+            <Spinner
+                android:id="@+id/campo_categoria"
+                android:layout_width="match_parent"
+                android:layout_height="48dp" />
+            <TextView android:id="@+id/error_categoria" style="@style/ErrorCampo" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/talla" />
+            <Spinner
+                android:id="@+id/campo_talla"
+                android:layout_width="match_parent"
+                android:layout_height="48dp" />
+            <TextView android:id="@+id/error_talla" style="@style/ErrorCampo" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/color" />
+            <EditText
+                android:id="@+id/campo_color"
+                style="@style/Campo"
+                android:hint="Ej: Negro"
+                android:inputType="textCapSentences"
+                android:maxLength="50" />
+            <TextView android:id="@+id/error_color" style="@style/ErrorCampo" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/precio" />
+            <EditText
+                android:id="@+id/campo_precio"
+                style="@style/Campo"
+                android:hint="Ej: 45000"
+                android:inputType="numberDecimal" />
+            <TextView android:id="@+id/error_precio" style="@style/ErrorCampo" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/stock" />
+            <EditText
+                android:id="@+id/campo_stock"
+                style="@style/Campo"
+                android:hint="Ej: 10"
+                android:inputType="number" />
+            <TextView android:id="@+id/error_stock" style="@style/ErrorCampo" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/fecha_ingreso" />
+            <EditText
+                android:id="@+id/campo_fecha"
+                style="@style/Campo"
+                android:focusable="false"
+                android:hint="AAAA-MM-DD (toque para elegir)"
+                android:inputType="none" />
+            <TextView android:id="@+id/error_fecha" style="@style/ErrorCampo" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/descripcion" />
+            <EditText
+                android:id="@+id/campo_descripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:hint="Máximo 500 caracteres"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLength="500"
+                android:minLines="3" />
+            <TextView android:id="@+id/error_descripcion" style="@style/ErrorCampo" />
+
+            <Button android:id="@+id/boton_guardar" style="@style/BotonPrincipal" android:text="@string/guardar" />
+
+            <ProgressBar
+                android:id="@+id/progreso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:visibility="gone" />
+
+            <Button android:id="@+id/boton_cancelar" style="@style/BotonSecundario" android:text="@string/cancelar" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mismos colores de la interfaz web (estilos.css) -->
+<resources>
+    <color name="primario">#7A2E4D</color>
+    <color name="primario_oscuro">#5C2039</color>
+    <color name="acento">#C9A2F2</color>
+    <color name="rosado">#FFB3D1</color>
+    <color name="fondo">#F7F3F1</color>
+    <color name="tarjeta">#FFFFFF</color>
+    <color name="texto">#2B2326</color>
+    <color name="suave">#6F6468</color>
+    <color name="borde">#E2D9D6</color>
+    <color name="error">#B42318</color>
+    <color name="error_fondo">#FDECEA</color>
+    <color name="exito">#1E7A46</color>
+    <color name="exito_fondo">#E7F5EC</color>
+</resources>

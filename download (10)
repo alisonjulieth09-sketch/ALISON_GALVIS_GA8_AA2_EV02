@@ -1,0 +1,10 @@
+target/
+data/
+datos/
+tunel/
+config.env
+*.log
+*.tar.gz
+apk/
+.vscode/
+.idea/

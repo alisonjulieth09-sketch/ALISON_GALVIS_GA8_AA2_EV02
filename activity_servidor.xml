@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Configuración del servidor (acceso a datos) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout style="@style/Tarjeta">
+
+            <TextView style="@style/Etiqueta" android:layout_marginTop="0dp" android:text="@string/direccion" />
+            <EditText
+                android:id="@+id/campo_servidor"
+                style="@style/Campo"
+                android:hint="http://192.168.1.10:8080"
+                android:inputType="textUri" />
+
+            <TextView
+                style="@style/Ayuda"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="@string/ayuda_servidor" />
+
+            <TextView android:id="@+id/alerta" style="@style/Alerta" />
+
+            <Button android:id="@+id/boton_probar" style="@style/BotonSecundario" android:layout_marginTop="16dp" android:text="@string/probar" />
+            <Button android:id="@+id/boton_emulador" style="@style/BotonSecundario" android:text="@string/usar_emulador" />
+
+            <ProgressBar
+                android:id="@+id/progreso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:visibility="gone" />
+
+            <Button android:id="@+id/boton_guardar" style="@style/BotonPrincipal" android:text="@string/guardar_servidor" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

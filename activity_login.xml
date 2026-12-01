@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HU02 - Inicio de sesión -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout style="@style/Tarjeta">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/marca"
+                android:textColor="@color/primario"
+                android:textSize="44sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/subtitulo"
+                android:textColor="@color/suave" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="Iniciar sesión"
+                android:textColor="@color/texto"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView android:id="@+id/alerta" style="@style/Alerta" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/usuario" />
+            <EditText
+                android:id="@+id/campo_usuario"
+                style="@style/Campo"
+                android:hint="Ej: alison_galvis"
+                android:inputType="textNoSuggestions" />
+            <TextView android:id="@+id/error_usuario" style="@style/ErrorCampo" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/password" />
+            <EditText
+                android:id="@+id/campo_password"
+                style="@style/Campo"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword" />
+            <TextView android:id="@+id/error_password" style="@style/ErrorCampo" />
+
+            <Button android:id="@+id/boton_ingresar" style="@style/BotonPrincipal" android:text="@string/ingresar" />
+
+            <ProgressBar
+                android:id="@+id/progreso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:visibility="gone" />
+
+            <Button android:id="@+id/boton_ir_registro" style="@style/BotonSecundario" android:text="@string/ir_registro" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/texto_servidor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:gravity="center"
+            android:padding="12dp"
+            android:textColor="@color/suave"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

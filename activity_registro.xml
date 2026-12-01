@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HU01 - Registro de usuario -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout style="@style/Tarjeta">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Crear una cuenta"
+                android:textColor="@color/primario"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView android:id="@+id/alerta" style="@style/Alerta" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/usuario" />
+            <EditText
+                android:id="@+id/campo_usuario"
+                style="@style/Campo"
+                android:hint="Ej: alison_galvis"
+                android:inputType="textNoSuggestions" />
+            <TextView style="@style/Ayuda" android:text="@string/ayuda_usuario" />
+            <TextView android:id="@+id/error_usuario" style="@style/ErrorCampo" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/password" />
+            <EditText
+                android:id="@+id/campo_password"
+                style="@style/Campo"
+                android:inputType="textPassword" />
+            <TextView style="@style/Ayuda" android:text="@string/ayuda_password" />
+            <TextView android:id="@+id/error_password" style="@style/ErrorCampo" />
+
+            <TextView style="@style/Etiqueta" android:text="@string/confirmar" />
+            <EditText
+                android:id="@+id/campo_confirmar"
+                style="@style/Campo"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword" />
+            <TextView android:id="@+id/error_confirmar" style="@style/ErrorCampo" />
+
+            <Button android:id="@+id/boton_crear" style="@style/BotonPrincipal" android:text="@string/crear_cuenta" />
+
+            <ProgressBar
+                android:id="@+id/progreso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:visibility="gone" />
+
+            <Button android:id="@+id/boton_ir_login" style="@style/BotonSecundario" android:text="@string/ir_login" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

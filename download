@@ -1,0 +1,7 @@
+build/
+salida/
+.gradle/
+app/build/
+local.properties
+.idea/
+*.iml

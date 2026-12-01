@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AYB Tienda de Ropa</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Aplicación de una sola pantalla: se muestra el acceso (HU01, HU02)
+       o el módulo de productos (HU03 a HU07) según haya sesión iniciada. -->
+  <main class="acceso" id="vista-acceso">
+    <div class="tarjeta">
+      <h1>AYB</h1>
+      <p class="subtitulo">Tienda de ropa y accesorios</p>
+
+      <div class="pestanas">
+        <button type="button" class="pestana activa" id="tab-login">Iniciar sesión</button>
+        <button type="button" class="pestana" id="tab-registro">Registrarse</button>
+      </div>
+
+      <div id="alerta-acceso" class="alerta oculto"></div>
+
+      <!-- Formulario de inicio de sesión (HU02) -->
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="login-usuario">Usuario</label>
+          <input type="text" id="login-usuario" autocomplete="username" placeholder="Ej: alison_galvis">
+          <div class="mensaje-error"></div>
+        </div>
+        <div class="campo">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" autocomplete="current-password">
+          <div class="mensaje-error"></div>
+        </div>
+        <button type="submit" class="boton bloque">Ingresar</button>
+      </form>
+
+      <!-- Formulario de registro (HU01) -->
+      <form id="form-registro" class="oculto" novalidate>
+        <div class="campo">
+          <label for="reg-usuario">Usuario</label>
+          <input type="text" id="reg-usuario" autocomplete="username" placeholder="Ej: alison_galvis">
+          <div class="ayuda">Entre 3 y 80 caracteres: letras, números, punto o guion bajo.</div>
+          <div class="mensaje-error"></div>
+        </div>
+        <div class="campo">
+          <label for="reg-password">Contraseña</label>
+          <input type="password" id="reg-password" autocomplete="new-password">
+          <div class="ayuda">Mínimo 6 caracteres, con letras y números, sin espacios.</div>
+          <div class="mensaje-error"></div>
+        </div>
+        <div class="campo">
+          <label for="reg-confirmar">Confirmar contraseña</label>
+          <input type="password" id="reg-confirmar" autocomplete="new-password">
+          <div class="mensaje-error"></div>
+        </div>
+        <button type="submit" class="boton bloque">Crear cuenta</button>
+      </form>
+    </div>
+    <!-- GA8-220501096-AA2-EV02: descarga de la app móvil (la compila ./tienda.sh apk) -->
+    <a class="descarga-app" href="app">📱 Descargar la app para Android</a>
+  </main>
+
+  <div id="vista-tienda" class="oculto">
+  <header class="encabezado">
+    <div class="marca">AYB <small>Gestión de productos</small></div>
+    <div class="usuario-activo">
+      <span>Usuario: <strong id="nombre-usuario"></strong></span>
+      <button type="button" class="boton-enlace" id="btn-salir">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div id="alerta" class="alerta oculto"></div>
+
+    <!-- HU03 / HU05: Registrar y editar producto -->
+    <section class="tarjeta">
+      <h2 id="titulo-formulario">Registrar producto</h2>
+      <form id="form-producto" novalidate>
+        <input type="hidden" id="producto-id">
+        <div class="rejilla">
+          <div class="campo ancho-2">
+            <label for="nombre">Nombre del producto *</label>
+            <input type="text" id="nombre" placeholder="Ej: Blusa manga larga">
+            <div class="mensaje-error"></div>
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoría *</label>
+            <select id="categoria">
+              <option value="">Seleccione...</option>
+              <option>Camisetas</option>
+              <option>Blusas</option>
+              <option>Pantalones</option>
+              <option>Jeans</option>
+              <option>Vestidos</option>
+              <option>Faldas</option>
+              <option>Chaquetas</option>
+              <option>Calzado</option>
+              <option>Accesorios</option>
+            </select>
+            <div class="mensaje-error"></div>
+          </div>
+          <div class="campo">
+            <label for="talla">Talla *</label>
+            <select id="talla">
+              <option value="">Seleccione...</option>
+              <option>XS</option><option>S</option><option>M</option>
+              <option>L</option><option>XL</option><option>XXL</option>
+              <option>Única</option>
+              <option>6</option><option>8</option><option>10</option><option>12</option>
+              <option>35</option><option>36</option><option>37</option><option>38</option>
+            </select>
+            <div class="mensaje-error"></div>
+          </div>
+          <div class="campo">
+            <label for="color">Color</label>
+            <input type="text" id="color" placeholder="Ej: Negro">
+            <div class="mensaje-error"></div>
+          </div>
+          <div class="campo">
+            <label for="precio">Precio (COP) *</label>
+            <input type="text" id="precio" inputmode="decimal" placeholder="Ej: 45000">
+            <div class="mensaje-error"></div>
+          </div>
+          <div class="campo">
+            <label for="stock">Stock (unidades) *</label>
+            <input type="text" id="stock" inputmode="numeric" placeholder="Ej: 10">
+            <div class="mensaje-error"></div>
+          </div>
+          <div class="campo">
+            <label for="fecha">Fecha de ingreso *</label>
+            <input type="date" id="fecha">
+            <div class="mensaje-error"></div>
+          </div>
+          <div class="campo ancho-4">
+            <label for="descripcion">Descripción <span class="contador" id="contador">0 / 500</span></label>
+            <textarea id="descripcion" placeholder="Material, estilo, recomendaciones de uso..."></textarea>
+            <div class="mensaje-error"></div>
+          </div>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="boton" id="btn-guardar">Guardar producto</button>
+          <button type="button" class="boton secundario" id="btn-cancelar">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- HU04: Consultar y filtrar productos -->
+    <section class="tarjeta">
+      <h2>Catálogo de productos</h2>
+      <div class="filtros">
+        <div class="campo">
+          <label for="filtro-categoria">Filtrar por categoría</label>
+          <select id="filtro-categoria">
+            <option value="">Todas</option>
+            <option>Camisetas</option><option>Blusas</option><option>Pantalones</option>
+            <option>Jeans</option><option>Vestidos</option><option>Faldas</option>
+            <option>Chaquetas</option><option>Calzado</option><option>Accesorios</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-nombre">Buscar por nombre</label>
+          <input type="text" id="filtro-nombre" placeholder="Escriba para buscar...">
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Nombre</th><th>Categoría</th><th>Talla</th><th>Color</th>
+            <th class="numero">Precio</th><th class="numero">Stock</th><th>Ingreso</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-productos">
+          <tr><td colspan="9" class="vacio">Cargando productos...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  </div>
+
+  <!-- HU06: Confirmación de eliminación -->
+  <div class="fondo-modal oculto" id="modal">
+    <div class="modal">
+      <h3>Eliminar producto</h3>
+      <p id="texto-modal"></p>
+      <div class="acciones">
+        <button type="button" class="boton peligro" id="btn-confirmar">Sí, eliminar</button>
+        <button type="button" class="boton secundario" id="btn-cancelar-modal">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="js/validaciones.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/mascota.js"></script>
+</body>
+</html>

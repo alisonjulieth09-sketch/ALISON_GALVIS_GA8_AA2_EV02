@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Las mismas opciones de la interfaz web -->
+<resources>
+    <string-array name="categorias">
+        <item>Seleccione…</item>
+        <item>Camisetas</item>
+        <item>Blusas</item>
+        <item>Pantalones</item>
+        <item>Jeans</item>
+        <item>Vestidos</item>
+        <item>Faldas</item>
+        <item>Chaquetas</item>
+        <item>Calzado</item>
+        <item>Accesorios</item>
+    </string-array>
+    <string-array name="filtro_categorias">
+        <item>Todas las categorías</item>
+        <item>Camisetas</item>
+        <item>Blusas</item>
+        <item>Pantalones</item>
+        <item>Jeans</item>
+        <item>Vestidos</item>
+        <item>Faldas</item>
+        <item>Chaquetas</item>
+        <item>Calzado</item>
+        <item>Accesorios</item>
+    </string-array>
+    <string-array name="tallas">
+        <item>Seleccione…</item>
+        <item>XS</item>
+        <item>S</item>
+        <item>M</item>
+        <item>L</item>
+        <item>XL</item>
+        <item>XXL</item>
+        <item>Única</item>
+        <item>6</item>
+        <item>8</item>
+        <item>10</item>
+        <item>12</item>
+        <item>35</item>
+        <item>36</item>
+        <item>37</item>
+        <item>38</item>
+    </string-array>
+</resources>

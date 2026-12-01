@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/accion_actualizar" android:title="@string/actualizar" android:showAsAction="never" />
+    <item android:id="@+id/accion_servidor" android:title="@string/servidor" android:showAsAction="never" />
+    <item android:id="@+id/accion_salir" android:title="@string/cerrar_sesion" android:showAsAction="never" />
+</menu>

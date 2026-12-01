@@ -1,0 +1,13 @@
+ENLACE DEL REPOSITORIO - GA8-220501096-AA2-EV02
+
+Aprendiz: Alison Julieth Galvis Durán
+Proyecto: Tienda de Ropa AYB - módulos móviles (app Android) + API REST y web
+Evidencia: GA8-220501096-AA2-EV02 - APK (desarrollar módulos móviles según requerimientos del proyecto)
+
+Contenido de la entrega:
+- Documento_APK_ALISON_GALVIS_GA8_AA2_EV02.pdf / .docx
+- TiendaAYB.apk (app Android compilada y firmada)
+- Proyecto_Tienda_AYB/ (código fuente: servidor + app-movil, con Docker)
+
+Repositorio GitHub:
+https://github.com/alisonjulieth09-sketch/ALISON_GALVIS_GA8_AA2_EV02.git
